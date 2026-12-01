@@ -1,0 +1,22 @@
+{
+  "name": "taskmarket-visualizer",
+  "version": "1.0.0",
+  "description": "Live, static dashboard of the Taskmarket market on Tempo and Base, rebuilt from the public API every 15 minutes.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:offline": "node scripts/build.mjs --offline",
+    "check": "node scripts/check.mjs",
+    "verify": "node scripts/verify.mjs",
+    "preview": "npm run build && python3 -m http.server 8080 -d dist",
+    "deploy": "bash scripts/deploy.sh"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

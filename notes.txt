@@ -1,0 +1,34 @@
+Taskmarket market visualizer (TSK-BRK611AN)
+
+Live URL:  https://amausa-ribby.github.io/taskmarket-visualizer/
+Repo URL:  https://github.com/amausa-ribby/taskmarket-visualizer  (public, MIT)
+
+Stack
+- Node 20+ build scripts (plain ES modules, no framework) that write a static site
+- Vanilla JS + inline SVG charts in the browser (no libraries, no API calls from the browser)
+- @resvg/resvg-js for the 1200x630 share cards (one per view)
+- GitHub Actions (scheduled build) + GitHub Pages (HTTPS static hosting)
+- Brand kit fonts (Instrument Serif, Inter Tight, Departure Mono) and colours
+
+Endpoints used (base https://api.taskmarket.dev, each for chainId=4217 Tempo and chainId=8453 Base)
+- /api/market/stats?chainId=…                                         headline numbers
+- /api/stats/breakdowns?chainId=…                                     tasks by status and mode
+- /api/stats/platform-time-series?chainId=…&range=7d|30d|90d&bucket=day, range=all&bucket=week
+- /api/stats/activity-heatmap?chainId=…&range=7d|30d|90d|all&dimension=hourOfWeek
+- /api/stats/activity-heatmap?chainId=…&range=30d&dimension=mode
+- /api/stats/activity-feed?chainId=…&limit=50
+- /api/tasks?chainId=…&sort=newest&limit=100&cursor=…  (every page; posters per week, money flow, swarm, per-chain split)
+
+How and how often it refreshes
+- Server side only: a GitHub Actions workflow fetches every endpoint above, builds static HTML and
+  deploys it to GitHub Pages every 15 minutes (cron */15), plus on every push and on demand.
+- The page shows "data as of" (the fetch time, UTC) in the header and hero, and a Methods view
+  listing the endpoints and the exact request + field behind every number on the page.
+- Pages serves the files with a 10-minute cache. If a run fails, the previous good build stays live.
+
+Deploy command
+  npm ci && npm run deploy -- <owner>/<repo>
+  (needs the GitHub CLI logged in; creates the repo, enables Pages from Actions, pushes, waits for the build)
+  Any static host: npm ci && npm run build, then upload dist/.
+
+Made for a paid Taskmarket bounty. Not an official Taskmarket product. Read-only, no wallet, no tracking.
